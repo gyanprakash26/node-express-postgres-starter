@@ -100,7 +100,7 @@ describe('User routes', () => {
 
     test('should return 400 error if password length is less than 8 characters', async () => {
       await insertUsers([admin]);
-      newUser.password = 'passwo1';
+      newUser.password = 'password';
 
       await request(app)
         .post('/v1/users')
@@ -594,7 +594,7 @@ describe('User routes', () => {
 
     test('should return 400 if password length is less than 8 characters', async () => {
       await insertUsers([userOne]);
-      const updateBody = { password: 'passwo1' };
+      const updateBody = { password: 'password' };
 
       await request(app)
         .patch(`/v1/users/${userOne._id}`)
