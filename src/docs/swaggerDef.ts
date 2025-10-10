@@ -1,10 +1,11 @@
+import config from '../config/config';
+
 const { version } = require('../../package.json');
-const config = require('../config/config');
 
 const swaggerDef = {
   openapi: '3.0.0',
   info: {
-    title: 'node-express-boilerplate API documentation',
+    title: 'User Management Service API',
     version,
     license: {
       name: 'MIT',
@@ -18,5 +19,4 @@ const swaggerDef = {
   ],
 };
 
-module.exports = swaggerDef;
-export {};
+export default swaggerDef;

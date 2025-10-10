@@ -1,9 +1,9 @@
 import type { Request, Response } from 'express';
-const httpStatus = require('http-status');
-const pick = require('../utils/pick');
-const ApiError = require('../utils/ApiError');
-const catchAsync = require('../utils/catchAsync');
-const { userService } = require('../services');
+import httpStatus from 'http-status';
+import catchAsync from '../utils/catchAsync';
+import pick from '../utils/pick';
+import { userService } from '../services';
+import {ApiError} from '../utils/ApiError';
 
 const createUser = catchAsync(async (req: Request, res: Response) => {
   const user = await userService.createUser(req.body);

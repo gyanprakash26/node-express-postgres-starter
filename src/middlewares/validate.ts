@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import Joi from 'joi';
 import httpStatus from 'http-status';
 import pick from '../utils/pick';
-import ApiError from '../utils/ApiError';
+import {ApiError} from '../utils/ApiError';
 
 const validate = (schema: Record<string, Joi.Schema>) => (req: Request, res: Response, next: NextFunction) => {
   const validSchema = pick(schema, ['params', 'query', 'body']);

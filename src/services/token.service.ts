@@ -1,12 +1,11 @@
-const jwt = require('jsonwebtoken');
-const moment = require('moment');
-const httpStatus = require('http-status');
-const config = require('../config/config');
-const userService = require('./user.service');
-const { Token } = require('../models');
-const ApiError = require('../utils/ApiError');
-const { tokenTypes } = require('../config/tokens');
-
+import jwt from 'jsonwebtoken';
+import moment from 'moment';
+import httpStatus from 'http-status';
+import config from '../config/config';
+import { Token,  } from '../models/index';
+import { userService } from './index';
+import { ApiError } from '../utils/ApiError';
+import { tokenTypes } from '../config/tokens';
 /**
  * Generate token
  * @param {number} userId
@@ -52,12 +51,12 @@ const saveToken = async (token: string, userId: number, expires: any, type: stri
  * @returns {Promise<Token>}
  */
 const verifyToken = async (token: string, type: string) => {
-  const payload = jwt.verify(token, config.jwt.secret);
+  const payload = jwt.verify(token, config.jwt.secret) as any;
   const tokenDoc = await Token.findOne({ 
     where: { 
       token, 
       type, 
-      userId: payload.sub, 
+      userId: Number(payload.sub), 
       blacklisted: false 
     } 
   });
@@ -120,7 +119,7 @@ const generateVerifyEmailToken = async (user: { id: number }) => {
   return verifyEmailToken;
 };
 
-module.exports = {
+export {
   generateToken,
   saveToken,
   verifyToken,
@@ -128,4 +127,3 @@ module.exports = {
   generateResetPasswordToken,
   generateVerifyEmailToken,
 };
-export {};

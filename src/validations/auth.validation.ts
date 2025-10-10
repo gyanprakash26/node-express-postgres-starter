@@ -42,18 +42,25 @@ const resetPassword = {
   }),
 };
 
+const changePassword = {
+  body: Joi.object().keys({
+    oldPassword: Joi.string().required(),
+    newPassword: Joi.string().required().min(8),
+  }),
+};
 const verifyEmail = {
   query: Joi.object().keys({
     token: Joi.string().required(),
   }),
 };
 
-export default {
+export {
   register,
   login,
   logout,
   refreshTokens,
   forgotPassword,
+  changePassword,
   resetPassword,
   verifyEmail,
 };

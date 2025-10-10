@@ -1,8 +1,26 @@
-import { DataTypes } from 'sequelize';
+import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../config/database';
 import { tokenTypes } from '../config/tokens';
 
-const Token = sequelize.define('Token', {
+interface TokenAttributes {
+  id?: number;
+  token: string;
+  userId: number;
+  type: string;
+  expires: Date;
+  blacklisted?: boolean;
+}
+
+class Token extends Model<TokenAttributes> implements TokenAttributes {
+  public id!: number;
+  public token!: string;
+  public userId!: number;
+  public type!: string;
+  public expires!: Date;
+  public blacklisted!: boolean;
+}
+
+Token.init({
   id: {
     type: DataTypes.INTEGER,
     primaryKey: true,
@@ -34,6 +52,8 @@ const Token = sequelize.define('Token', {
     defaultValue: false,
   },
 }, {
+  sequelize,
+  modelName: 'Token',
   timestamps: true,
   indexes: [
     {

@@ -65,6 +65,9 @@ const config = {
     },
     from: envVars.EMAIL_FROM,
   },
+  client: {
+    url: envVars.CLIENT_URL,
+  },
 };
 
 export default config;

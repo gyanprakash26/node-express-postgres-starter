@@ -3,7 +3,7 @@ import { Sequelize } from 'sequelize';
 import httpStatus from 'http-status';
 import config from '../config/config';
 import logger from '../config/logger';
-import ApiError from '../utils/ApiError';
+import {ApiError} from '../utils/ApiError';
 
 const errorConverter = (err: any, req: Request, res: Response, next: NextFunction): void => {
   let error = err;

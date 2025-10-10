@@ -3,7 +3,44 @@ import bcrypt from 'bcryptjs';
 import { sequelize } from '../config/database';
 import { roles } from '../config/roles';
 
-const User = sequelize.define('User', {
+interface UserAttributes {
+  id?: number;
+  name: string;
+  email: string;
+  password: string;
+  role?: string;
+  isEmailVerified?: boolean;
+}
+
+class User extends Model<UserAttributes> implements UserAttributes {
+  public id!: number;
+  public name!: string;
+  public email!: string;
+  public password!: string;
+  public role!: string;
+  public isEmailVerified!: boolean;
+
+  public async isPasswordMatch(password: string): Promise<boolean> {
+    return bcrypt.compare(password, this.password);
+  }
+
+  public static async isEmailTaken(email: string, excludeUserId: number | null = null): Promise<boolean> {
+    const whereClause: any = { email };
+    if (excludeUserId) {
+      whereClause.id = { [require('sequelize').Op.ne]: excludeUserId };
+    }
+    const user = await this.findOne({ where: whereClause });
+    return !!user;
+  }
+
+  public toJSON() {
+    const values = { ...this.get() };
+    delete (values as any).password;
+    return values;
+  }
+}
+
+User.init({
   id: {
     type: DataTypes.INTEGER,
     primaryKey: true,
@@ -45,6 +82,8 @@ const User = sequelize.define('User', {
     defaultValue: false,
   },
 }, {
+  sequelize,
+  modelName: 'User',
   timestamps: true,
   indexes: [
     {
@@ -56,34 +95,12 @@ const User = sequelize.define('User', {
     },
   ],
   hooks: {
-    beforeSave: async (user: any) => {
+    beforeSave: async (user: User) => {
       if (user.changed('password')) {
         user.password = await bcrypt.hash(user.password, 8);
       }
     },
   },
 });
-
-// Instance method to check if password matches
-User.prototype.isPasswordMatch = async function (password: string) {
-  return bcrypt.compare(password, (this as any).password);
-};
-
-// Static method to check if email is taken
-(User as any).isEmailTaken = async function (email: string, excludeUserId: number | null = null) {
-  const whereClause: any = { email };
-  if (excludeUserId) {
-    whereClause.id = { [require('sequelize').Op.ne]: excludeUserId };
-  }
-  const user = await this.findOne({ where: whereClause });
-  return !!user;
-};
-
-// Override toJSON to exclude password
-User.prototype.toJSON = function () {
-  const values = { ...(this as any).get() };
-  delete values.password;
-  return values;
-};
 
 export default User;
