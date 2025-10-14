@@ -65,6 +65,7 @@ const config = {
     },
     from: envVars.EMAIL_FROM,
   },
+  baseUrl: envVars.SERVER_URL,
   client: {
     url: envVars.CLIENT_URL,
   },
