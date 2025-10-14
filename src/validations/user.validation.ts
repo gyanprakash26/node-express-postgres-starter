@@ -45,11 +45,10 @@ const deleteUser = {
   }),
 };
 
-module.exports = {
+export {
   createUser,
   getUsers,
   getUser,
   updateUser,
   deleteUser,
 };
-export {};
